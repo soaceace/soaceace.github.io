@@ -202,3 +202,6 @@ a.contact-card:hover{border-color:var(--accent2)}
 .contact-val a{color:var(--text)}
 .copy-btn{background:transparent;cursor:pointer;font-family:inherit}
 .copy-status{min-height:1.4em;margin:12px 0 0}
+/* about without a photo: center the column */
+.about.no-photo{justify-content:center}
+.about.no-photo .about-copy{flex:0 1 720px;max-width:720px}
