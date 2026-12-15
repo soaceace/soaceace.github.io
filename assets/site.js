@@ -34,7 +34,7 @@
   }
   if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
-  window.addEventListener('resize', function () { if (window.innerWidth > 820) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 980) setMenu(false); });
 
   // reel: load the video in place on click
   document.querySelectorAll('.reel[data-video]').forEach(function (box) {
@@ -77,3 +77,14 @@
     document.querySelectorAll('.case-sec').forEach(function (s) { io.observe(s); });
   }
 })();
+
+// contact: copy email
+document.querySelectorAll('.copy-btn[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var status = document.querySelector('.copy-status');
+    var text = btn.dataset.copy;
+    var done = function () { if (status) status.textContent = 'Email copied.'; };
+    var fail = function () { if (status) status.textContent = text; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail); else fail();
+  });
+});
