@@ -1,0 +1,79 @@
+(function () {
+  var root = document.documentElement;
+  var names = { neon: 'Neon Noir', sunset: 'Chrome Sunset' };
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function labels() {
+    var other = root.dataset.theme === 'neon' ? 'sunset' : 'neon';
+    var swap = document.getElementById('swap-theme');
+    var mode = document.getElementById('toggle-mode');
+    var sl = 'Switch theme to ' + names[other];
+    var ml = root.dataset.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    if (swap) { swap.setAttribute('aria-label', sl); swap.title = sl; }
+    if (mode) { mode.setAttribute('aria-label', ml); mode.title = ml; }
+  }
+  labels();
+
+  var swapBtn = document.getElementById('swap-theme');
+  if (swapBtn) swapBtn.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'neon' ? 'sunset' : 'neon';
+    save('pc-theme', root.dataset.theme); labels();
+  });
+  var modeBtn = document.getElementById('toggle-mode');
+  if (modeBtn) modeBtn.addEventListener('click', function () {
+    root.dataset.mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
+    save('pc-mode', root.dataset.mode); labels();
+  });
+
+  // phone menu
+  var menuBtn = document.getElementById('menu-btn');
+  var menu = document.getElementById('mobile-nav');
+  function setMenu(open) {
+    if (!menuBtn || !menu) return;
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.hidden = !open;
+  }
+  if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 820) setMenu(false); });
+
+  // reel: load the video in place on click
+  document.querySelectorAll('.reel[data-video]').forEach(function (box) {
+    var link = box.querySelector('.reel-play');
+    if (!link) return;
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.video + '?autoplay=1&rel=0';
+      f.title = (link.getAttribute('aria-label') || 'Play video').replace(/^Play /, '');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.innerHTML = '';
+      box.appendChild(f);
+    });
+  });
+
+  // case file filter
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  var rows = document.querySelectorAll('#cases li');
+  var empty = document.getElementById('cases-empty');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.dataset.filter, shown = 0;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      rows.forEach(function (r) { var ok = f === 'All' || r.dataset.status === f; r.hidden = !ok; if (ok) shown++; });
+      if (empty) empty.hidden = shown > 0;
+    });
+  });
+
+  // case file table of contents: mark the section in view
+  var toc = document.querySelectorAll('.toc a');
+  if (toc.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        toc.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.case-sec').forEach(function (s) { io.observe(s); });
+  }
+})();
