@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case 02: Triage of an encoded PowerShell alert, Parker Collins</title>
+<meta name="description" content="Parker Collins works a suspicious encoded PowerShell alert as a Tier 1 analyst: decode it, write detections, escalate.">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('pc-theme'),m=localStorage.getItem('pc-mode');if(t==='neon'||t==='sunset')d.dataset.theme=t;if(m==='dark'||m==='light')d.dataset.mode=m}catch(e){}})()</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="index.html"><span class="brand-name">Parker Collins</span><span class="brand-tag">security / film</span></a>
+<div class="bar-right">
+<nav class="main-nav" aria-label="Main">
+<a href="security.html" aria-current="page">Security</a>
+<a href="film.html">Film and motion</a>
+<a href="https://spaceacee.substack.com/" target="_blank" rel="noopener">Substack</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a class="btn-outline" href="about.html#resumes">Resume</a>
+</nav>
+<div class="display" role="group" aria-label="Display options">
+<button class="icon-btn" id="swap-theme" type="button" aria-label="Switch theme to Chrome Sunset" title="Switch theme to Chrome Sunset"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></svg></button>
+<button class="icon-btn" id="toggle-mode" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+<button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</div>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Main menu" hidden>
+<div class="wrap">
+<a href="security.html" aria-current="page">Security</a>
+<a href="film.html">Film and motion</a>
+<a href="https://spaceacee.substack.com/" target="_blank" rel="noopener">Substack</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a class="btn-outline" href="about.html#resumes">Resume</a>
+</div>
+</nav>
+</header>
+<main id="main">
+<div class="wrap crumb"><a href="security.html">← Case files / CASE 02</a></div>
+<section class="wrap page-head case-head">
+<h1>Triage of an encoded PowerShell alert</h1>
+<p class="lede">A Per Scholas lab where I played the Tier 1 analyst on a suspicious PowerShell alert from a finance workstation.</p>
+<dl class="meta-row">
+<div><dt>STATUS</dt><dd class="s-done">Done</dd></div>
+<div><dt>WHEN</dt><dd class="">Aug 2026</dd></div>
+<div><dt>TOOLS</dt><dd class="">PowerShell · Base64 · Splunk SPL · KQL</dd></div>
+<div><dt>WHERE</dt><dd class="">Per Scholas, Module 188</dd></div>
+</dl>
+</section>
+<div class="wrap case-body">
+<nav class="toc" aria-label="On this page">
+<a href="#alert">The alert</a>
+<a href="#did">What I did</a>
+<a href="#detect">Detections</a>
+<a href="#ai">Where AI helped</a>
+<a href="#job">On the job</a>
+</nav>
+<div class="case-text">
+<section id="alert" class="case-sec"><h2>The alert</h2><p>A workstation in the finance department ran PowerShell with a long Base64 string in the command line, a hidden window and no profile. Admins use each of those on their own sometimes. All of them together on a finance PC is a red flag.</p></section>
+<section id="did" class="case-sec"><h2>What I did</h2><p>I wrote down my own guess first, before using any tools, so I could check myself later.</p><p>Then I decoded the Base64. It was a download cradle: it grabs a script from an outside server with DownloadString and runs it right in memory with Invoke-Expression. Nothing lands on disk, so a normal file scan would miss it.</p></section>
+<section id="detect" class="case-sec"><h2>Detections</h2><p>I wrote two kinds of searches, in Splunk SPL and in KQL. One sweeps for the exact indicators from this alert, like the server it called out to. The other looks for the behavior, like encoded commands and DownloadString showing up in PowerShell logs, so it still catches the next one when the attacker changes servers.</p></section>
+<section id="ai" class="case-sec"><h2>Where AI helped</h2><p>The lab had us use AI as part of the triage. It was quick at decoding and drafting queries. I still had to check it, like whether the attack ran only in memory or dropped a file, because that changes what you hand off to the next team.</p></section>
+<section id="job" class="case-sec"><h2>On the job</h2><p>Isolate the machine, pull its PowerShell logs, check whether any other machines talked to the same server, and escalate to Tier 2 with the decoded command and a timeline. Longer term, I recommended turning on PowerShell script block logging so decoded commands show up in the logs, and limiting which users can run PowerShell at all.</p></section>
+<div class="actions case-actions">
+<a class="btn-ghost" href="security.html">Back to case files</a>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+<div>
+<p class="foot-title">Open to SOC Tier 1 and help desk roles.</p>
+<p class="muted">Philadelphia, or remote.</p>
+</div>
+<nav aria-label="Contact" class="foot-links">
+<a href="mailto:iamparkercollins@gmail.com">iamparkercollins@gmail.com</a>
+<a href="https://www.linkedin.com/in/collinsparker/">LinkedIn</a>
+<a href="https://github.com/soaceace">GitHub</a>
+<a href="assets/Parker-Collins-Resume-SOC.pdf">SOC resume (PDF)</a>
+<a href="assets/Parker-Collins-Resume-IT.pdf">IT resume (PDF)</a>
+</nav>
+</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -54,6 +54,7 @@
 <div class="chips" role="group" aria-label="Filter by status">
 <button type="button" class="chip" aria-pressed="true" data-filter="All">All</button>
 <button type="button" class="chip" aria-pressed="false" data-filter="Live">Live</button>
+<button type="button" class="chip" aria-pressed="false" data-filter="Done">Done</button>
 <button type="button" class="chip" aria-pressed="false" data-filter="In progress">In progress</button>
 <button type="button" class="chip" aria-pressed="false" data-filter="Planned">Planned</button>
 </div>
@@ -62,11 +63,39 @@
 <span class="case-main"><span class="case-title">Security+ and Splunk study tools</span><span class="case-desc">Offline study apps I built for my own cert prep. Classmates and security folks on LinkedIn use them now.</span></span>
 <span class="case-tools">HTML · JavaScript</span>
 <span class="case-status s-live">Live</span></a></li>
-<li data-status="In progress"><div class="case-row"><span class="case-no">CASE 02</span>
+<li data-status="Done"><a class="case-row" href="case-02-powershell-triage.html"><span class="case-no">CASE 02</span>
+<span class="case-main"><span class="case-title">Triage of an encoded PowerShell alert</span><span class="case-desc">Decoded a hidden PowerShell command, wrote Splunk and KQL detections for it, and wrote up the escalation.</span></span>
+<span class="case-tools">PowerShell · Splunk · KQL</span>
+<span class="case-status s-done">Done</span></a></li>
+<li data-status="Done"><a class="case-row" href="case-03-wazuh-mitre.html"><span class="case-no">CASE 03</span>
+<span class="case-main"><span class="case-title">The Wazuh alert with the wrong label</span><span class="case-desc">Ran a password-guessing attack in a lab and caught Wazuh labeling it as Pass the Hash.</span></span>
+<span class="case-tools">Wazuh · MITRE ATT&amp;CK</span>
+<span class="case-status s-done">Done</span></a></li>
+<li data-status="Done"><a class="case-row" href="case-04-windows-server-ir.html"><span class="case-no">CASE 04</span>
+<span class="case-main"><span class="case-title">Rogue account and malicious service on Windows Server</span><span class="case-desc">Found and disabled a rogue local account, then hunted a malicious service with plain built-in commands.</span></span>
+<span class="case-tools">Windows Server · PowerShell</span>
+<span class="case-status s-done">Done</span></a></li>
+<li data-status="Done"><a class="case-row" href="case-05-splunk-searches.html"><span class="case-no">CASE 05</span>
+<span class="case-main"><span class="case-title">Splunk searches and reports</span><span class="case-desc">Wrote SPL searches for failed logins, sales and web traffic, and saved them as reports.</span></span>
+<span class="case-tools">Splunk · SPL</span>
+<span class="case-status s-done">Done</span></a></li>
+<li data-status="Done"><a class="case-row" href="case-06-acls-firewalls.html"><span class="case-no">CASE 06</span>
+<span class="case-main"><span class="case-title">ACLs and zone-based firewalls</span><span class="case-desc">Wrote standard, extended and named ACLs, set up a zone-based firewall, and read NetFlow records.</span></span>
+<span class="case-tools">Cisco IOS · Packet Tracer</span>
+<span class="case-status s-done">Done</span></a></li>
+<li data-status="Done"><a class="case-row" href="case-07-crypto-labs.html"><span class="case-no">CASE 07</span>
+<span class="case-main"><span class="case-title">Hidden files, password hashes and certificates</span><span class="case-desc">Hid a file inside a picture, made and cracked password hashes, and checked certificate fingerprints.</span></span>
+<span class="case-tools">Steghide · OpenSSL · John the Ripper</span>
+<span class="case-status s-done">Done</span></a></li>
+<li data-status="Done"><a class="case-row" href="case-08-windows-access-controls.html"><span class="case-no">CASE 08</span>
+<span class="case-main"><span class="case-title">Windows file permissions as a security control</span><span class="case-desc">Set NTFS permissions as a preventive control and worked out why a user was still locked out.</span></span>
+<span class="case-tools">Windows · NTFS</span>
+<span class="case-status s-done">Done</span></a></li>
+<li data-status="In progress"><div class="case-row"><span class="case-no">CASE 09</span>
 <span class="case-main"><span class="case-title">Home SOC lab</span><span class="case-desc">Wazuh endpoint monitoring with a Kali Linux VM. Next I run safe attacks against it and map what fires to MITRE ATT&CK.</span></span>
 <span class="case-tools">Wazuh · Kali · VirtualBox</span>
 <span class="case-status s-prog">In progress</span></div></li>
-<li data-status="Planned"><div class="case-row"><span class="case-no">CASE 03</span>
+<li data-status="Planned"><div class="case-row"><span class="case-no">CASE 10</span>
 <span class="case-main"><span class="case-title">Network segmentation</span><span class="case-desc">Putting smart home devices on their own VLAN so one weak gadget cannot reach the rest of the network.</span></span>
 <span class="case-tools">VLANs · firewall rules</span>
 <span class="case-status s-plan">Planned</span></div></li>

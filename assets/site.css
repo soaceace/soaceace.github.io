@@ -234,3 +234,7 @@ a.contact-card:hover{border-color:var(--accent2)}
 .see-more[open] .sm-close{display:inline}
 .see-more .sm-count{opacity:.8}
 .see-more-body{display:flex;flex-direction:column;gap:20px;margin-top:20px}
+
+.s-done{color:var(--text)}
+.case-text pre{margin:0;padding:14px 16px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--text) 5%,transparent);font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.6}
+.case-text pre code{font-family:inherit}
