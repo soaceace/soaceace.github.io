@@ -239,10 +239,10 @@ a.contact-card:hover{border-color:var(--accent2)}
 .case-text pre{margin:0;padding:14px 16px;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--text) 5%,transparent);font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.6}
 .case-text pre code{font-family:inherit}
 
-.gallery{list-style:none;margin:0;padding:0;columns:3 280px;column-gap:20px}
-.gallery li{break-inside:avoid;margin:0 0 20px}
+.gallery{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.gallery li{margin:0}
 .g-item{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:none;cursor:zoom-in}
-.g-item img{display:block;width:100%;height:auto;transition:transform .3s}
+.g-item img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .3s}
 .g-item:hover img{transform:scale(1.02)}
 .g-item:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .lightbox{padding:0;border:0;background:none;max-width:96vw;max-height:94vh;overflow:visible}
