@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript. No build step: GitHub Pages serves these files a
 - security.html: case files with a status filter, plus skills
 - case-01-study-tools.html: case file for the Security+ and Splunk study tools
 - film.html: reel, Ghosthead, lyric videos, effects tests
-- about.html: bio, timeline and both resumes (photo hidden until there's a new one: see the comment in about.html)
+- about.html: photo (assets/parker.jpg), bio, timeline and both resumes
 - contact.html: email, LinkedIn, GitHub and resumes
 
 ## Themes
