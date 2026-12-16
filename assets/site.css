@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .h2{font-size:28px}.h3{font-size:24px}
 
 /* hero */
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:80px;padding-bottom:80px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:48px;padding-bottom:40px}
 .hero-copy{flex:1 1 460px;display:flex;flex-direction:column;gap:20px}
 .hero h1{font-size:clamp(38px,5vw,58px);line-height:1.05}
 .glow{color:var(--accent2);text-shadow:0 0 24px var(--glow)}
@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cred-name{font-size:15px;font-weight:500}
 
 /* home spokes */
-.spokes{display:flex;flex-wrap:wrap;gap:24px;padding-top:80px;padding-bottom:80px}
+.spokes{display:flex;flex-wrap:wrap;gap:24px;padding-top:40px;padding-bottom:80px}
 .spoke{flex:1 1 420px;display:flex;flex-direction:column;gap:18px;padding:28px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent)}
 .spoke-film{border-top-color:var(--accent2)}
 .spoke-no{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent)}
