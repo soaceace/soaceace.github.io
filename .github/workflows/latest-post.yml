@@ -1,14 +1,9 @@
 name: Latest Substack post
 
 on:
-  schedule:
-    - cron: "17 */3 * * *"   # every 3 hours
+  # Paused: Substack's feed returned 403 to GitHub's servers on the first run.
+  # The schedule goes back on once there's a way in that Substack allows.
   workflow_dispatch:          # run it by hand from the Actions tab
-  push:
-    branches: [main]
-    paths:
-      - .github/scripts/latest_post.py
-      - .github/workflows/latest-post.yml
 
 permissions:
   contents: write
