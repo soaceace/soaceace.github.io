@@ -205,3 +205,12 @@ a.contact-card:hover{border-color:var(--accent2)}
 /* about without a photo: center the column */
 .about.no-photo{justify-content:center}
 .about.no-photo .about-copy{flex:0 1 720px;max-width:720px}
+/* home: hero without media, contact call to action */
+.hero-copy{max-width:780px}
+.hero h1{max-width:20ch}
+.home-cta{padding-bottom:80px}
+.cta-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:28px;background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--accent2)}
+.cta-box h2{margin:0 0 6px;font-size:clamp(22px,2.6vw,28px)}
+.cta-box p{margin:0}
+@media (max-width:820px){.home-cta{padding-bottom:48px}.cta-box{padding:22px}}
+.spokes{padding-bottom:32px}
