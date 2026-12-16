@@ -113,3 +113,19 @@ document.querySelectorAll('.copy-btn[data-copy]').forEach(function (btn) {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail); else fail();
   });
 });
+
+// glitch art lightbox
+(function () {
+  var lb = document.getElementById('lightbox');
+  if (!lb || typeof lb.showModal !== 'function') return;
+  var img = lb.querySelector('img');
+  document.querySelectorAll('.g-item').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.querySelector('img');
+      img.src = b.dataset.full; img.alt = t ? t.alt : '';
+      lb.showModal();
+    });
+  });
+  lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === img) lb.close(); });
+})();
