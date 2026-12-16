@@ -34,7 +34,7 @@
   }
   if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
-  window.addEventListener('resize', function () { if (window.innerWidth > 980) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1100) setMenu(false); });
 
   // reel: load the video in place on click
   document.querySelectorAll('.reel[data-video]').forEach(function (box) {
@@ -51,6 +51,31 @@
       box.appendChild(f);
     });
   });
+
+  // home: newest Substack post, written to assets/latest-post.json by a GitHub Action
+  var card = document.getElementById('latest-post');
+  if (card && window.fetch) {
+    fetch('assets/latest-post.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (p) {
+        if (!p || !p.title || !/^https:\/\/spaceacee\.substack\.com\//.test(p.url || '')) return;
+        card.href = p.url;
+        card.querySelector('.post-title').textContent = p.title;
+        card.querySelector('.post-sum').textContent = p.summary || '';
+        card.querySelector('.post-more').firstChild.nodeValue = 'Read the post ';
+        var d = card.querySelector('.post-date');
+        if (p.date) {
+          var dt = new Date(p.date + 'T12:00:00');
+          d.textContent = 'Latest post · ' + dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        if (/^https:\/\//.test(p.image || '')) {
+          var box = card.querySelector('.post-img');
+          box.querySelector('img').src = p.image;
+          box.hidden = false;
+        }
+      })
+      .catch(function () {});
+  }
 
   // case file filter
   var chips = document.querySelectorAll('.chip[data-filter]');
