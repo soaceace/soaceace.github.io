@@ -249,3 +249,23 @@ a.contact-card:hover{border-color:var(--accent2)}
 .lightbox::backdrop{background:rgba(0,0,0,.88)}
 .lightbox img{display:block;max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:6px}
 .lb-close{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff}
+/* currently building strip (home) */
+.building{padding-top:40px}
+.building-box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent3);padding:24px 28px;display:flex;flex-direction:column;gap:16px}
+.building-box .kicker{margin:0}
+.build-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.build-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
+.b-status{flex:0 0 170px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.b-main{flex:1 1 300px;display:flex;flex-direction:column;gap:2px}
+.b-title{font-weight:600}
+.building-box .more{padding:0}
+@media (max-width:820px){.building{padding-top:32px}.building-box{padding:20px}.b-status{flex-basis:100%}}
+/* skills and ATT&CK tags on case files */
+.tag-rows{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.tag-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.tag-k{flex:0 0 64px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;line-height:1.4;padding:4px 10px;border:1px solid var(--line)}
+.tag-att{border-color:var(--accent3)}
+.t-id{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent3)}
+.case-att{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.02em;color:var(--accent3)}
