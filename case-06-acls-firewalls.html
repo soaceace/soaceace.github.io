@@ -95,6 +95,7 @@ interface e0/1/0
 <section id="zpf" class="case-sec"><h2>Zone-based firewall</h2><p>I built the zones, class map and policy on the edge router, then tested SSH through it. When logins kept failing, the error told me where to look: % Login invalid means bad credentials, % Invalid input means a typo in the command.</p></section>
 <section id="netflow" class="case-sec"><h2>NetFlow</h2><p>I watched flow records build up. Pinging again doesn't make a new flow, it adds to the counters on the one that's already there. TCP shows as protocol 6 and UDP as 17. With NAT in the path, the address you see in a record depends on which side of the translation it was captured on.</p></section>
 <div class="actions case-actions">
+<a class="btn-ghost" href="https://github.com/soaceace/soc-labs/tree/main/case-06-acls-firewalls">Commands on GitHub</a>
 <a class="btn-ghost" href="security.html">Back to case files</a>
 </div>
 </div>
