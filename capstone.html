@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case 09: The legacy server breach (capstone), Parker Collins</title>
+<title>Capstone: The legacy server breach, Parker Collins</title>
 <meta name="description" content="Parker Collins and a five-person team investigate, contain and permanently fix a breached legacy server in the Per Scholas cybersecurity capstone.">
-<link rel="canonical" href="https://soaceace.github.io/case-09-capstone.html">
+<link rel="canonical" href="https://soaceace.github.io/capstone.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Parker Collins">
-<meta property="og:title" content="Case 09: The legacy server breach (capstone), Parker Collins">
+<meta property="og:title" content="Capstone: The legacy server breach, Parker Collins">
 <meta property="og:description" content="Parker Collins and a five-person team investigate, contain and permanently fix a breached legacy server in the Per Scholas cybersecurity capstone.">
-<meta property="og:url" content="https://soaceace.github.io/case-09-capstone.html">
+<meta property="og:url" content="https://soaceace.github.io/capstone.html">
 <meta property="og:image" content="https://soaceace.github.io/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Parker Collins, SOC analyst in Philadelphia: I protect the people on the other side of the screen.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Case 09: The legacy server breach (capstone), Parker Collins">
+<meta name="twitter:title" content="Capstone: The legacy server breach, Parker Collins">
 <meta name="twitter:description" content="Parker Collins and a five-person team investigate, contain and permanently fix a breached legacy server in the Per Scholas cybersecurity capstone.">
 <meta name="twitter:image" content="https://soaceace.github.io/assets/og-image.jpg">
 <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('pc-theme'),m=localStorage.getItem('pc-mode');if(t==='neon'||t==='sunset')d.dataset.theme=t;if(m==='dark'||m==='light')d.dataset.mode=m}catch(e){}})()</script>
@@ -61,7 +61,7 @@
 </nav>
 </header>
 <main id="main">
-<div class="wrap crumb"><a href="security.html">← Case files / CASE 09</a></div>
+<div class="wrap crumb"><a href="security.html">← Case files / CAPSTONE</a></div>
 <section class="wrap page-head case-head">
 <h1>The legacy server breach</h1>
 <p class="lede">My Per Scholas capstone. Five of us got a breached old server, and we had to find how the attacker got in, stop it without shutting the box down, and make sure it stayed fixed.</p>
@@ -86,7 +86,7 @@
 <a href="#learned">What I took from it</a>
 </nav>
 <div class="case-text">
-<section id="setup" class="case-sec"><h2>The setup</h2><p>The scenario: monitoring flags weird outbound traffic from an old company server at 8 AM. It's too old to get security updates, and the business still needs it running.</p><p>We worked it the way a SOC would, through the NIST 800-61 steps: prepare, detect and analyze, contain, eradicate and recover, then report. It was a team project, but everybody had to build their own isolated lab and run every step on it, so each of us had our own evidence. I ran all of it on mine, and I put together the team's final technical report and executive briefing.</p><p>My first scan of the server came back with about 30 open services, and Nmap already flagged one of them, port 1524, as a backdoor. I connected to it and got a root prompt with no password. So this box wasn't just vulnerable. Someone had already been in.</p><figure class="shot"><img src="assets/case-09/capstone-root-shell.png" alt="Terminal on the analyst machine. Connecting to port 1524 on the target drops straight into a root prompt." width="840" height="268" loading="lazy"><figcaption>Port 1524 handing out a root shell, no login. Lab IPs blanked out.</figcaption></figure></section>
+<section id="setup" class="case-sec"><h2>The setup</h2><p>The scenario: monitoring flags weird outbound traffic from an old company server at 8 AM. It's too old to get security updates, and the business still needs it running.</p><p>We worked it the way a SOC would, through the NIST 800-61 steps: prepare, detect and analyze, contain, eradicate and recover, then report. It was a team project, but everybody had to build their own isolated lab and run every step on it, so each of us had our own evidence. I ran all of it on mine, and I put together the team's final technical report and executive briefing.</p><p>My first scan of the server came back with about 30 open services, and Nmap already flagged one of them, port 1524, as a backdoor. I connected to it and got a root prompt with no password. So this box wasn't just vulnerable. Someone had already been in.</p><figure class="shot"><img src="assets/capstone/capstone-root-shell.png" alt="Terminal on the analyst machine. Connecting to port 1524 on the target drops straight into a root prompt." width="840" height="268" loading="lazy"><figcaption>Port 1524 handing out a root shell, no login. Lab IPs blanked out.</figcaption></figure></section>
 <section id="banner" class="case-sec"><h2>The banner that lied</h2><p>This was my part I'm proudest of. The FTP service on port 21 said it was vsftpd 2.0.8. The famous vsftpd backdoor, CVE-2011-2523, only lives in version 2.3.4. So on paper, it wasn't there.</p><p>The AI I was using for research went along with the banner, and so did the assignment's own example. I didn't buy it. I ran Nmap's backdoor check against the service instead of trusting the version string:</p><pre><code>nmap --script ftp-vsftpd-backdoor -p 21 &lt;target&gt;</code></pre><p>It triggered the backdoor and ran <code>id</code> on the server, which came back <code>uid=0(root)</code>. The banner was faked. It was the backdoored 2.3.4 the whole time, and the worst hole on the box, the one we almost wrote off.</p><p>We checked every finding against the NVD before we trusted it. The big ones:</p><pre><code>vsftpd (21)        CVE-2011-2523   root backdoor, banner faked
 distccd (3632)     CVE-2004-2687   remote code execution
 UnrealIRCd (6667)  CVE-2010-2075   trojaned build
@@ -97,7 +97,7 @@ iptables -A INPUT -p tcp --dport 1524 -j DROP
 iptables -A INPUT -p tcp --dport 3632 -j DROP
 iptables -A INPUT -p tcp --dport 6667 -j DROP</code></pre><p>A scan from my analyst machine showed those ports as filtered. That stops the attacker for now, but the services are still running behind the firewall.</p></section>
 <section id="fix" class="case-sec"><h2>Fixing it for good</h2><p>This is where the old box fought back. The normal stop and uninstall commands didn't work, because nothing was set up the modern way. vsftpd was being launched by xinetd. distccd was turned on in its own config file. The root shell on 1524 was the sneaky one. It wasn't in any of the usual config folders, and my teammates tracked it down by working backward from the process holding the port open to an old inetd.conf entry.</p><p>We turned off each one at its source, then turned off four more services the server didn't need (Java RMI, VNC, the IRC server and Ruby DRb). Then we rebooted with the firewall off and scanned again. Every port came back closed, not filtered. Closed means the service is actually gone. Filtered just means it's hiding.</p></section>
-<section id="check" class="case-sec"><h2>The health check</h2><p>I wrote the first version of our health check script, with AI helping me draft it, and the team built on it. It's plain Bash with no outside tools. It checks the seven ports we fixed, makes sure SSH still answers, and tells open, closed and filtered apart. It only says SECURE if all seven are down and SSH is up.</p><figure class="shot"><img src="assets/case-09/capstone-healthcheck.png" alt="Health check output listing seven remediated ports as CLOSED and SSH as OPEN, ending in RESULT: SECURE." width="538" height="312" loading="lazy"><figcaption>My run after the fix. Lab IPs blanked out.</figcaption></figure><p>It earned its keep, too. During testing, a later run caught VNC open again after its process respawned. That got killed and rechecked before anybody called it done.</p></section>
+<section id="check" class="case-sec"><h2>The health check</h2><p>I wrote the first version of our health check script, with AI helping me draft it, and the team built on it. It's plain Bash with no outside tools. It checks the seven ports we fixed, makes sure SSH still answers, and tells open, closed and filtered apart. It only says SECURE if all seven are down and SSH is up.</p><figure class="shot"><img src="assets/capstone/capstone-healthcheck.png" alt="Health check output listing seven remediated ports as CLOSED and SSH as OPEN, ending in RESULT: SECURE." width="538" height="312" loading="lazy"><figcaption>My run after the fix. Lab IPs blanked out.</figcaption></figure><p>It earned its keep, too. During testing, a later run caught VNC open again after its process respawned. That got killed and rechecked before anybody called it done.</p></section>
 <section id="learned" class="case-sec"><h2>What I took from it</h2><p>A banner is a claim, not proof. Test it.</p><p>AI is a fast first draft, but it repeats whatever the evidence says, lies included. Check it against a real source or a live test before you act on it.</p><p>A firewall block buys time. It isn't a fix. And a server too old to patch should get retired, so our advice was to keep it walled off and run the health check on a schedule until then.</p></section>
 <div class="actions case-actions">
 <a class="btn-ghost" href="security.html">Back to case files</a>
