@@ -34,7 +34,7 @@
   }
   if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1100) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 960) setMenu(false); });
 
   // reel: load the video in place on click
   document.querySelectorAll('.reel[data-video]').forEach(function (box) {
@@ -85,7 +85,7 @@
     chip.addEventListener('click', function () {
       var f = chip.dataset.filter, shown = 0;
       chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-      rows.forEach(function (r) { var ok = f === 'All' || r.dataset.status === f; r.hidden = !ok; if (ok) shown++; });
+      rows.forEach(function (r) { var ok = f === 'All' || (' ' + (r.dataset.tags || '') + ' ').indexOf(' ' + f + ' ') > -1; r.hidden = !ok; if (ok) shown++; });
       if (empty) empty.hidden = shown > 0;
     });
   });
@@ -128,4 +128,22 @@ document.querySelectorAll('.copy-btn[data-copy]').forEach(function (btn) {
   });
   lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
   lb.addEventListener('click', function (e) { if (e.target === lb || e.target === img) lb.close(); });
+})();
+
+// resume menus: close on outside click or Escape, one open at a time
+(function () {
+  var menus = document.querySelectorAll('.resume-menu');
+  if (!menus.length) return;
+  document.addEventListener('click', function (e) {
+    menus.forEach(function (m) { if (m.open && !m.contains(e.target)) m.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  });
+  menus.forEach(function (m) {
+    m.addEventListener('toggle', function () {
+      if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; });
+    });
+  });
 })();
