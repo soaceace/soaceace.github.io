@@ -6,6 +6,7 @@ Plain HTML, CSS and JavaScript. No build step: GitHub Pages serves these files a
 - index.html: home, with the hero, credentials and the two sides of the work
 - security.html: case files with a status filter, plus skills
 - case-01-study-tools.html: case file for the Security+ and Splunk study tools
+- case-09-capstone.html: case file for the Per Scholas capstone (team incident response), with screenshots in assets/case-09
 - film.html: reel, Ghosthead, lyric videos, effects tests
 - about.html: photo (assets/parker.jpg), bio, timeline and both resumes
 - contact.html: email, LinkedIn, GitHub and resumes
